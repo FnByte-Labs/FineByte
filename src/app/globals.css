@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+/* FineByte Design System - MI6 Inspired */
+/* Clean, minimal, authoritative, trustworthy */
+
+/* CSS Custom Properties */
+@theme {
+  /* Brand Colors */
+  --color-gold-primary: #D4AF37;
+  --color-gold-light: #E8C869;
+  --color-gold-dark: #B8962E;
+
+  /* Neutral Base */
+  --color-white: #FFFFFF;
+  --color-off-white: #F8F8F6;
+  --color-light-gray: #E5E5E3;
+  --color-medium-gray: #9B9B9A;
+  --color-dark-gray: #4A4A4A;
+  --color-black: #0B1929;
+
+  /* Semantic Colors */
+  --color-success: #2E7D32;
+  --color-warning: #F57C00;
+  --color-error: #C62828;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Typography Scale */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Source Sans 3', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Base Styles */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-off-white);
+    color: var(--color-black);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-black);
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+    font-weight: 500;
+  }
+
+  h4 {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-dark-gray);
+  }
+
+  small {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  /* Links */
+  a {
+    color: var(--color-black);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--color-gold-primary);
+  }
+
+  /* Focus Styles */
+  :focus-visible {
+    outline: 2px solid var(--color-gold-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-gold {
+    color: var(--color-gold-primary);
+  }
+
+  .text-gold-light {
+    color: var(--color-gold-light);
+  }
+
+  .text-gold-dark {
+    color: var(--color-gold-dark);
+  }
+
+  .bg-gold {
+    background-color: var(--color-gold-primary);
+  }
+
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, #D4AF37 0%, #E8C869 50%, #B8962E 100%);
+  }
+
+  .bg-off-white {
+    background-color: var(--color-off-white);
+  }
+
+  .bg-deep-navy {
+    background-color: var(--color-black);
+  }
+
+  .border-gold {
+    border-color: var(--color-gold-primary);
+  }
+
+  /* Button Base Styles */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background-color: var(--color-gold-primary);
+    color: var(--color-white);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-gold-dark);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-black);
+    border: 1px solid var(--color-light-gray);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-gold-primary);
+    color: var(--color-gold-primary);
+  }
+
+  /* Card Styles */
+  .card {
+    background: var(--color-white);
+    border: 1px solid var(--color-light-gray);
+    border-radius: 2px;
+    padding: 1.5rem;
+  }
+
+  /* Gold Underline Animation */
+  .gold-underline {
+    position: relative;
+  }
+
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-gold-primary);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+
+  .gold-underline:hover::after {
+    width: 100%;
+  }
+
+  /* Staggered Fade Animation */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-600 { animation-delay: 600ms; }
+
+  /* Section Spacing */
+  .section-padding {
+    padding: var(--space-lg) 0;
+  }
+
+  .section-padding-xl {
+    padding: var(--space-xl) 0;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+  }
+
+  .container-narrow {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+  }
+
+  /* Monospace Numbers */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Screen Reader Only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
+/* Leaflet Map Styles */
+@layer components {
+  .leaflet-container {
+    font-family: var(--font-body);
+  }
+
+  .leaflet-popup-content-wrapper {
+    border-radius: 2px;
+    padding: 0;
+  }
+
+  .leaflet-popup-content {
+    margin: 0;
+  }
+}
+
+/* IoT Network Animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.iot-dot {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.iot-dot:nth-child(2) { animation-delay: 0.3s; }
+.iot-dot:nth-child(3) { animation-delay: 0.6s; }
+.iot-dot:nth-child(4) { animation-delay: 0.9s; }
+.iot-dot:nth-child(5) { animation-delay: 1.2s; }
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+}
